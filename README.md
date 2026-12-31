@@ -1,5 +1,7 @@
 # DomeTangent
 
+[Open DomeTangent · 在线体验](https://loaff123.github.io/dometangent/)
+
 Check a 90° arc every 5° and all 19 samples look clear. Between samples the line of sight cuts 0.5° into a mask. Try **Hidden crossing** to see this happen.
 
 DomeTangent finds a shortest path on a sky hemisphere around overlapping circular exclusions. It checks whole arcs and tells you when increasing the margin would seal a passage. Use it to teach spherical geometry, compare discretizations or inspect a small pointing problem. All angles are in degrees. **For education only. Never use it to control a telescope or determine solar safety.**

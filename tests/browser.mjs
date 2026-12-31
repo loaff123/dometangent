@@ -107,9 +107,14 @@ try{
   await status("ok");await download("custom",custom)
   await page.reload({waitUntil:"networkidle"})
   assert.equal(await get("scenario").inputValue(),"0")
-  const license=await page.request.get(url+"LICENSE")
-  assert(license.ok()&&(await license.body()).equals(disk("LICENSE")))
-  assert.deepEqual(seen,new Set(files.slice(0,-1)))
+  // Fetch through the same browser connection as the site. The separate
+  // Node API client can lack the browser's network route on hosted systems.
+  const license=await page.locator('a[download="LICENSE.txt"]').evaluate(async a=>{
+    const response=await fetch(a.href)
+    return response.ok ? Array.from(new Uint8Array(await response.arrayBuffer())) : []
+  })
+  assert(Buffer.from(license).equals(disk("LICENSE")))
+  assert.deepEqual(seen,new Set(files))
   assert.deepEqual((await Promise.all(checks)).filter(x=>x!==true),[])
   assert.deepEqual(errors,[])
   console.log({width,scans,replays,files:files.length,errors})
