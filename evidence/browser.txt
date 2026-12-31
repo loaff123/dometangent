@@ -1,0 +1,4 @@
+Chromium 156.0.8078.79 /dometangent/
+{ width: 1280, scans: 7, replays: 7, files: 6, errors: [] }
+{ width: 390, scans: 7, replays: 7, files: 6, errors: [] }
+{ width: 320, scans: 7, replays: 7, files: 6, errors: [] }
